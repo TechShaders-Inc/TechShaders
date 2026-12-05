@@ -75,7 +75,7 @@ install techshaders.techshaders
 Open Terminal and execute:
 
 ```bash
-request installation for Techshaders.
+pip install Techshaders
 ```
 
 ### Linux (Shell / Terminal)
