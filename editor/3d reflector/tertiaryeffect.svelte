@@ -283,4 +283,35 @@ void main() {
 
   <main class="workspace">
     <div class="viewport">
-      
+
+border-radius: 8px;
+border: 1px solid #1f2430;
+overflow: hidden;
+}
+.code-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.5rem 0.85rem;
+background: #181c27;
+font-size: 0.78rem;
+color: #9ca3af;
+}
+.code-header button {
+background: #262c3d;
+border: none;
+color: #e4e7ec;
+padding: 0.3rem 0.65rem;
+border-radius: 4px;
+cursor: pointer;
+font-size: 0.75rem;
+}
+pre {
+margin: 0;
+padding: 0.85rem;
+font-size: 0.78rem;
+overflow-x: auto;
+color: #cbd5e1;
+line-height: 1.45;
+}
+
