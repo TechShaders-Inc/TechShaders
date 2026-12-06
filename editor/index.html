@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechShaders — Monochrome Component Library & Creator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Architectural Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">■</span>
+        <span class="brand-name">TECHSHADERS</span>
+        <span class="badge badge-outline">v1.0.0 / MONOCHROME</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="creator" role="tab" aria-selected="true">
+          01 / COMPONENT CREATOR
+        </button>
+        <button class="tab-btn" data-tab="library" role="tab" aria-selected="false">
+          02 / UI PRIMITIVES
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="fps-counter" class="mono-stat">60 FPS</span>
+        <button id="btn-export-bundle" class="btn btn-primary">EXPORT COMPONENT</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: SHADER COMPONENT CREATOR -->
+    <main id="view-creator" class="workspace-grid">
+      <!-- Left Column: Component Metadata & Uniforms -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <span>COMPONENT SPEC</span>
+          <span class="mono-dim">TS / VUE / GLSL</span>
+        </div>
+
+        <div class="panel-section">
+          <label class="field-label" for="comp-name">COMPONENT NAME</label>
+          <input id="comp-name" class="input" type="text" value="TsMonochromeWave" spellcheck="false" />
+
+          <label class="field-label" for="preset-select">SHADER PRESET</label>
+          <select id="preset-select" class="select">
+            <option value="interference">01. Monochrome Interference</option>
+            <option value="scanline">02. CRT Architectural Grid</option>
+            <option value="voronoi">03. Cellular Voronoi Pulse</option>
+          </select>
+        </div>
+
+        <div class="panel-header">
+          <span>UNIFORM PARAMETERS</span>
+          <button id="btn-add-uniform" class="btn btn-xs">+ ADD</button>
+        </div>
+
+        <div id="uniforms-list" class="panel-section uniform-stack">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="panel-header">
+          <span>EXPORT TARGET</span>
+        </div>
+        <div class="panel-section export-actions">
+          <button class="btn btn-secondary btn-full" data-export="glsl">COPY .GLSL / .HLSL</button>
+          <button class="btn btn-secondary btn-full" data-export="ts">COPY .TYPES.TS</button>
+          <button class="btn btn-secondary btn-full" data-export="vue">COPY .VUE COMPONENT</button>
+        </div>
+      </aside>
+
+      <!-- Center Column: Live WebGL2 Viewport -->
+      <section class="viewport-stage">
+        <div class="viewport-toolbar">
+          <div class="viewport-meta">
+            <span id="status-dot" class="status-dot ok"></span>
+            <span id="compile-status" class="mono-stat">SHADER COMPILED</span>
+          </div>
+          <div class="viewport-controls">
+            <button id="btn-toggle-play" class="btn btn-xs">PAUSE</button>
+            <button id="btn-reset-time" class="btn btn-xs">RESET T=0</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="shader-canvas"></canvas>
+          <div class="canvas-hud">
+            <span id="hud-res">0 × 0</span>
+            <span id="hud-mouse">PTR: 0.50, 0.50</span>
+            <span id="hud-time">T: 0.00s</span>
+          </div>
+        </div>
+
+        <div id="error-console" class="console-drawer hidden" role="alert"></div>
+      </section>
+
+      <!-- Right Column: Live Fragment Code Editor -->
+      <aside class="panel panel-right">
+        <div class="panel-header">
+          <span>FRAGMENT SOURCE (GLSL ES 3.00)</span>
+          <span class="mono-dim">LIVE COMPILE</span>
+        </div>
+        <textarea id="shader-editor" class="code-editor" spellcheck="false"></textarea>
+      </aside>
+    </main>
+
+    <!-- VIEW 2: MONOCHROME COMPONENT LIBRARY SHOWCASE -->
+    <main id="view-library" class="library-grid hidden">
+      <section class="lib-intro">
+        <h1>MONOCHROME DESIGN SYSTEM</h1>
+        <p>Zero-dependency architectural UI primitives engineered for high-contrast shader tooling.</p>
+      </section>
+
+      <div class="lib-cards">
+        <!-- Buttons -->
+        <article class="lib-card">
+          <div class="lib-card-header">01 / BUTTONS & TRIGGERS</div>
+          <div class="lib-card-body row-wrap">
+            <button class="btn btn-primary">PRIMARY ACTION</button>
+            <button class="btn btn-secondary">SECONDARY</button>
+            <button class="btn btn-ghost">GHOST TRIGGER</button>
+            <button class="btn btn-primary" disabled>DISABLED</button>
+          </div>
+        </article>
+
+        <!-- Inputs & Controls -->
+        <article class="lib-card">
+          <div class="lib-card-header">02 / FORM PRIMITIVES</div>
+          <div class="lib-card-body col-stack">
+            <label class="field-label">UNIFORM IDENTIFIER</label>
+            <input class="input" type="text" value="u_frequency" />
+            <label class="toggle-row">
+              <input type="checkbox" checked />
+              <span>ENABLE HARDWARE ACCELERATION</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Telemetry & Badges -->
+        <article class="lib-card">
+          <div class="lib-card-header">03 / STATUS & TELEMETRY</div>
+          <div class="lib-card-body row-wrap">
+            <span class="badge">ACTIVE</span>
+            <span class="badge badge-outline">WEBGL 2.0</span>
+            <span class="badge badge-invert">60.0 HZ</span>
+          </div>
+        </article>
+
+        <!-- Sliders -->
+        <article class="lib-card">
+          <div class="lib-card-header">04 / PRECISION SLIDERS</div>
+          <div class="lib-card-body col-stack">
+            <div class="slider-header">
+              <span>GAIN</span>
+              <span id="demo-slider-val" class="mono-stat">0.75</span>
+            </div>
+            <input
+              type="range"
+              class="slider"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.75"
+              oninput="document.getElementById('demo-slider-val').textContent = Number(this.value).toFixed(2)"
+            />
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal-backdrop hidden">
+      <div class="modal-window">
+        <div class="panel-header">
+          <span id="modal-title">GENERATED COMPONENT OUTPUT</span>
+          <button id="btn-close-modal" class="btn btn-xs">CLOSE [ESC]</button>
+        </div>
+        <pre id="modal-code" class="modal-pre"></pre>
+        <div class="modal-footer">
+          <button id="btn-copy-modal" class="btn btn-primary">COPY TO CLIPBOARD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+  </html>
+  
