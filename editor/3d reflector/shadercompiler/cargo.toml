@@ -1,2 +1,2 @@
 [dependencies]
-naga = { version = "1.2.0", features = ["wgsl-in", "glsl-out", "hlsl-out"] }
+naga = { version = "2.5.0", features = ["wgsl-in", "glsl-out", "hlsl-out"] }
